@@ -18,7 +18,9 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
+    "@electron/remote": "^2.1.4",
     "@supabase/server": "^1.9.2",
-    "@supabase/supabase-js": "^2.119.0"
+    "@supabase/supabase-js": "^2.119.0",
+    "electron": "^45.6.1"
   }
 }
