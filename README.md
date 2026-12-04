@@ -26,6 +26,14 @@ npm start
 
 `npm run start:desktop` es un alias. Electron abre una ventana y sirve la aplicación en `127.0.0.1:4174`; ese puerto debe estar libre. La instalación de Electron requiere conexión para descargar su ejecutable. Todavía no se generan instaladores para Windows, macOS o Linux.
 
+Para usar el icono y el nombre propios de RYO en la barra de tareas y las notificaciones de Windows, genera y abre la versión empaquetada:
+
+```sh
+npm run package:win
+```
+
+El ejecutable queda en `dist/RYO-win32-x64/RYO.exe`. La ejecución mediante `npm start` usa el ejecutable genérico de Electron y Windows puede mostrar «Electron» como remitente de los avisos.
+
 ### Acceso de demostración
 
 | Usuario | Contraseña |
@@ -88,8 +96,54 @@ RYO-diagram.drawio         Diagrama de diseño original
 
 ## Próxima etapa
 
-Antes de usar RYO con información real quedan por implementar autenticación, permisos por empresa y empleado en el servidor, base de datos, sincronización entre dispositivos, entrega de notificaciones, almacenamiento de archivos y validación completa de importaciones. Los indicadores de tiempo de respuesta y satisfacción aún son valores de ejemplo; los recuentos por estado y categoría sí se calculan desde las incidencias locales.
+Antes de usar RYO con información real quedan por implementar autenticación, permisos por empresa y empleado en el servidor, base de datos, sincronización entre dispositivos, entrega de notificaciones, almacenamiento de archivos y validación completa de importaciones. Las métricas se calculan desde las fechas de creación, comentarios y resoluciones; los períodos sin respuestas muestran «Sin datos».
 
 ## Licencia y contacto
 
 [MIT](LICENSE). Contacto: **alvaroespinosamontesinos@gmail.com**. La aplicación permite copiar ese correo desde su panel de ayuda.
+
+
+## Actualización de experiencia · diciembre 2026
+
+- Resumen semanal: incidencias atendidas, totales, resueltas y tiempo medio de primera respuesta. Cada tarjeta abre métricas con selector de indicador y semanas, meses o histórico. Los recuentos se apilan por prioridad; el tiempo muestra una media, sin sumar tiempos incompatibles.
+- Las semanas empiezan el lunes en el calendario local. Se compara el período actual en curso con el anterior completo. El histórico compara la última semana con la media de todas las anteriores; no existe un período anterior a toda la vida de la aplicación. Una base cero con actividad nueva se muestra sin comparación, evitando porcentajes infinitos. El signo positivo es verde y el negativo rojo; en tiempo de respuesta, disminuir es una mejora.
+- Nueva incidencia solo en Incidencias, cabecera fija y scroll fino. Menú colapsable con control visible, accesos rápidos de empresa y perfil flotante. En móvil se accede a ajustes desde el avatar superior.
+- Presencia Disponible/Ausente/Ocupado/Desconectado con duraciones de 15 o 30 minutos, 1, 8 o 24 horas, o Siempre. Se guardan inicio y vencimiento por empleado; se comprueba cada 10 segundos y al volver a abrir. Sin un servidor, no se ejecuta código mientras todos los clientes están cerrados.
+- Mensajes con vistas separadas de lista y conversación en móvil, texto truncado, tarjetas de incidencia persistentes y aviso si ya no existe o no es accesible. Acceso local a incidencias para administradores, solicitantes, creadores y participantes/asignados.
+- Chats directos por búsqueda de empleado; grupos con iniciales, logo y administradores. El creador es el administrador inicial. Solo administradores del chat gestionan miembros, moderan mensajes ajenos o vacían/eliminan el chat; cada autor puede eliminar sus mensajes. No se permite guardar un grupo sin administrador.
+- Reacciones persistentes, recuento por emoji y nombres al pasar el cursor. No leídos por empleado y sincronización entre pestañas del mismo origen; todavía no entre dispositivos.
+- Altas con usuario único y contraseña inicial. Primer acceso obliga a sustituirla y confirmarla. Las credenciales de esta demo local usan PBKDF2 con sal; no sustituyen Supabase Auth ni los permisos del servidor. No introducir contraseñas reales en esta demo.
+- Crear grupo de empresa permite elegir si se crea también su chat. Ajustes de ausencia automática, reducción de animaciones y notificaciones del sistema. Los avisos requieren permiso explícito del navegador/OS, y Ocupado los silencia. Hay un botón de prueba; los dispositivos móviles necesitan un navegador compatible y un origen seguro (HTTPS al publicar).
+- Electron reemplaza la barra nativa coloreada por una zona de arrastre discreta de 36 px y conserva minimizar, maximizar y cerrar. Reiniciar Electron para aplicar el cambio.
+
+La entrega push con la app cerrada, los permisos efectivos y la sincronización multiusuario se implementarán con el backend. El service worker actual muestra notificaciones locales y enfoca la app al pulsarlas; no hay suscripción push ni proveedor conectado.
+
+## Propuesta para la siguiente etapa
+
+1. **Supabase primero:** Auth, pertenencia a empresas y RLS para incidencias, chats, mensajes, reacciones y archivos; altas administrativas mediante función de servidor y contraseñas iniciales de un solo uso. Migración explícita de los datos locales, sin importar hashes demo como cuentas reales.
+2. **Operación del equipo:** SLA por prioridad, vencimientos, escalado y avisos antes de incumplirlos; vista «Mis incidencias» y filtros guardados.
+3. **Trabajo diario:** borradores persistentes por chat, respuestas rápidas, búsqueda global, edición de mensajes con historial y confirmación de lectura.
+4. **Trazabilidad:** papelera con recuperación, registro de cambios de permisos y miembros, historial de responsables y registro estable de primera respuesta/resolución.
+5. **Móvil y escritorio:** instalación PWA, push real mediante suscripciones y backend, enlaces profundos, adjuntos en Storage, gestión de conexión y cola de acciones pendientes.
+6. **Métricas útiles:** intervalos personalizados, comparación de períodos equivalentes, objetivos SLA, desglose por equipo y exportación de informes.
+
+
+### Correcciones de escritorio
+
+La cabecera de Electron queda fija debajo del área de arrastre y el menú ocupa hasta el borde inferior. Los avisos de Electron usan el sistema nativo mediante un puente aislado; en la web dependen del permiso del navegador. «Probar aviso» envía un aviso incluso cuando el estado es Ocupado, para comprobar que la integración funciona. La cuenta inicial `emp-alvaro` recupera el rol Administrador si un estado local anterior lo alteró. Hay que cerrar y abrir Electron para cargar el nuevo proceso principal y el puente de avisos.
+
+
+## Ajustes de interfaz · diciembre 2026
+
+En Mensajes, la página permanece inmóvil y solo se desplaza el historial. Los administradores editan logo, nombre, miembros y roles en un panel dentro del chat. Los chats libres permiten salir; los chats asociados a grupos de empresa siguen su pertenencia. Crear chat usa búsqueda de empleados y logo opcional. Cancelar el alta de un empleado vuelve a Empleados. Los avisos con destino guardado abren la incidencia o conversación correspondiente.
+
+La pantalla de acceso usa textos generales para cualquier empresa. El gráfico muestra datos ilustrativos marcados con asterisco solo en períodos históricos vacíos; la semana actual y las tarjetas usan incidencias reales. Por tanto, una comparación con asterisco incluye una base ilustrativa.
+
+En Windows, RYO configura un identificador y acceso directo propios para que los avisos aparezcan bajo RYO. En desarrollo crea `RYO.lnk` en el menú Inicio del usuario al arrancar; al distribuir una versión instalada, el instalador debe crear el acceso directo con el mismo identificador.
+
+
+## Ajustes de interfaz · continuación
+
+La vista «Desde el inicio» usa una serie acumulada que empieza en cero. Muestra 0 % si no hay actividad y 100 % del avance acumulado cuando la hay; ese 100 % es una escala de progreso desde la base cero, no la tasa de crecimiento clásica, que no está definida con denominador cero. Las vistas de semanas y meses conservan la comparación con el período anterior.
+
+El chat deja 12 px de separación inferior. En Electron las incidencias se colocan por debajo de la zona de arrastre y el control de ampliar vuelve a la vista lateral al pulsarlo de nuevo. Los logos de grupo se ajustan completos al recuadro; el nombre se guarda al editarlo y las listas de miembros y resultados de búsqueda se desplazan por separado. Los selectores comparten estilos de borde, flecha y foco. La zona de acceso reutiliza el icono de RYO a tamaño adecuado y presenta el producto sin referencias a una empresa concreta.

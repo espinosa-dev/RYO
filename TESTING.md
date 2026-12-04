@@ -70,3 +70,23 @@ Una versión anterior usaba un puerto de escritorio aleatorio. Los datos asociad
 El 4 de diciembre de 2026 se ejecutaron `npm run check` y `npm test`: referencias locales y sintaxis correctas, 20 pruebas aprobadas (incluye la prueba contenedora). La comprobación visual en navegador y la apertura de Electron quedan pendientes de la pasada manual; no se atribuyen a las pruebas automáticas.
 
 Para comunicar un fallo, incluye entorno, pasos mínimos, resultado esperado/obtenido y mensajes de consola. No adjuntes `.env` ni información privada en los informes.
+
+
+## Validación de la actualización de diciembre de 2026
+
+Automático: `npm run check` y `npm test` (servidor, cálculo de métricas, migración de mensajes/reacciones y caducidad de presencia). Las pruebas HTTP requieren acceso a sockets locales.
+
+Verificado en navegador Chromium aislado:
+- Abrir métricas desde tarjeta y cambiar indicador/mes/histórico.
+- Colapsar/expandir menú con icono visible.
+- Compartir incidencia, recargar y conservar tarjeta.
+- Reaccionar, recargar y conservar reacción.
+- Abrir panel de miembros de grupo.
+- Vista móvil 390 × 844: lista, conversación, volver y ausencia de desbordamiento horizontal.
+
+Pendiente de comprobación manual por restricciones de revisión automática sobre cambios de credenciales, eliminación de datos y permisos:
+- Crear empleado ficticio, entrar con contraseña inicial, rechazar la misma contraseña, confirmar una nueva y comprobar que la anterior deja de funcionar.
+- Crear chat de grupo, añadir/quitar miembros, promover administrador y comprobar que no se puede retirar el último administrador.
+- Eliminar una incidencia compartida y comprobar el aviso; repetir con un empleado que pierde la asignación y no tiene otros permisos.
+
+Pruebas de plataforma pendientes: controles nativos de Electron tras reinicio y recepción efectiva de avisos del sistema en cada dispositivo. La interfaz incluye «Activar avisos del sistema» y «Probar aviso». No se ha implementado entrega push remota con la app cerrada.

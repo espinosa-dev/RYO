@@ -17,7 +17,7 @@ function createServer() {
 		try { pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname); }
 		catch { response.writeHead(400).end("Invalid path"); return; }
 		const relative = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-		const allowed = relative === "index.html" || /^(pages\/[^/]+\.html|css\/[^/]+\.css|js\/[^/]+\.js|assets\/img\/[^/]+\.png|assets\/ryo-favicon\.ico)$/.test(relative);
+		const allowed = relative === "index.html" || relative === "sw.js" || /^(pages\/[^/]+\.html|css\/[^/]+\.css|js\/[^/]+\.js|assets\/img\/[^/]+\.png|assets\/ryo-favicon\.ico)$/.test(relative);
 		if (!allowed || relative.split("/").includes("..") || /[\\\0]/.test(relative)) {
 			response.writeHead(404).end("Not found");
 			return;

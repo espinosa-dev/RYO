@@ -5,7 +5,7 @@ const { startServer } = require("../server");
 test("El servidor entrega la aplicación y protege archivos privados", async t => {
 	const { server, url } = await startServer(0);
 	t.after(() => new Promise(resolve => server.close(resolve)));
-	for (const [route, type] of [["/", "text/html"], ["/pages/home.html", "text/html"], ["/pages/ocurrences.html", "text/html"], ["/pages/chat.html", "text/html"], ["/js/app.js", "text/javascript"], ["/css/style.css", "text/css"], ["/css/mvp.css", "text/css"], ["/assets/img/onlyLogoIcon.png", "image/png"]]) {
+	for (const [route, type] of [["/", "text/html"], ["/pages/home.html", "text/html"], ["/pages/ocurrences.html", "text/html"], ["/pages/chat.html", "text/html"], ["/js/app.js", "text/javascript"], ["/sw.js", "text/javascript"], ["/css/style.css", "text/css"], ["/css/mvp.css", "text/css"], ["/assets/img/onlyLogoIcon.png", "image/png"]]) {
 		await t.test(`GET ${route}`, async () => {
 			const response = await fetch(url + route);
 			assert.equal(response.status, 200);

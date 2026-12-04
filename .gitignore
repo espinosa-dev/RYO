@@ -1,2 +1,6 @@
 .env
 node_modules
+# Local browser verification artifacts
+.playwright-cli/
+output/playwright/
+dist/
