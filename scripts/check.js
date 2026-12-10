@@ -3,7 +3,7 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const root = path.resolve(__dirname, "..");
 const walk = directory => fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
-	if ([".git", "node_modules"].includes(entry.name)) return [];
+	if ([".git", "node_modules", "dist", "output", ".playwright-cli"].includes(entry.name)) return [];
 	const full = path.join(directory, entry.name);
 	return entry.isDirectory() ? walk(full) : [full];
 });

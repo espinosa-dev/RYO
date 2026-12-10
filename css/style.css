@@ -1925,3 +1925,9 @@ th:first-child {
         display: none
     }
 }
+/* Keep the expanded work navigation in one mobile row. */
+@media(max-width:760px) {
+    body .sidebar nav:has(.analytics-nav-link) .nav-link { min-width:0; flex:1 1 0; padding-inline:1px; }
+    body .sidebar nav:has(.analytics-nav-link) .nav-link > span:not(.material-symbols-rounded,.avatar) { max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+    body .sidebar nav:has(.analytics-nav-link) { gap:3px; }
+}
